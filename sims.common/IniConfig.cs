@@ -29,7 +29,7 @@ namespace FSO.Common
                     DefaultValues[key] = value;
 
                 }
-                catch (Exception) { }
+                catch (Exception ex) { ex = new Exception(); }
             }
         }
 
@@ -73,8 +73,8 @@ namespace FSO.Common
             {
                 using (var stream = new StreamWriter(File.Open(ActivePath, FileMode.Create, FileAccess.Write)))
                 {
-                    stream.WriteLine("# FreeSO Settings File. Properties are self explanatory.");
-                    var props = this.GetType().GetProperties();
+                    stream.WriteLine("# SimsVille Settings File. Properties are self explanatory.");
+                    //var props = this.GetType().GetProperties();
                     //foreach (var prop in props)
                     //{
                         //if (prop.Name == "Default" || prop.Name == "DefaultValues") continue;
@@ -84,9 +84,7 @@ namespace FSO.Common
                         stream.WriteLine(value.Key + "=" + value.Value);
                 }
             }
-            catch (Exception ex) {
-            Console.WriteLine("An error occurred: " + ex.Message); 
-            }
+            catch (Exception) { }
         }
     }
 }
