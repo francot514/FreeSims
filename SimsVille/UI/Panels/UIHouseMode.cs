@@ -118,7 +118,7 @@ namespace FSO.Client.UI.Panels
                 switch (newPanel)
                 {
                     case 1:
-                        Panel = new UIStatsPanel(LotControl);
+                        //Panel = new UIStatsPanel(LotControl);
                         break;
                     case 2:
                         //Panel = new Panels.Neighborhoods.UIManageDonatorDialog(LotControl);
@@ -225,13 +225,16 @@ namespace FSO.Client.UI.Panels
             //plain clipped-fill bars using the same textures
             Bars = new UIStatsBar[5];
             var scriptBars = new[] { SizeProgress, FurnishingsProgress, YardProgress, UpkeepProgress, LayoutProgress };
-            for (int i = 0; i < 5; i++)
-            {
-                scriptBars[i].Visible = false;
-                Bars[i] = new UIStatsBar(scriptBars[i].Background, scriptBars[i].Bar);
-                Bars[i].Position = scriptBars[i].Position;
-                Add(Bars[i]);
-            }
+           
+                for (int i = 0; i < 5; i++)
+                {
+                    var sb = scriptBars[i];
+                    if (sb != null) sb.Visible = false;
+                    Bars[i] = new UIStatsBar(sb?.Background, sb?.Bar);
+                    if (sb != null) Bars[i].Position = sb.Position;
+                    
+                    Add(Bars[i]);
+                }
 
             Refresh();
         }
